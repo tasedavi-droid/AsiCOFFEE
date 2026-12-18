@@ -112,8 +112,6 @@ class CoffeeNotifier extends StateNotifier<List<Coffee>> {
     ),
   ];
 
-
-
   void add(Coffee coffee) {
     state = [...state, coffee];
   }

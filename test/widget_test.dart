@@ -23,7 +23,6 @@ class AsiCoffeeApp extends StatelessWidget {
   }
 }
 
-// MODEL
 class Coffee {
   final String name;
   final double price;
@@ -51,9 +50,9 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
-  // LISTA COMPLETA COM 10 PRODUTOS
+
   final List<Coffee> coffees = [
-    // PRODUTOS ORIGINAIS
+
     Coffee(
       name: 'Espresso',
       price: 5.00,
@@ -89,8 +88,7 @@ class _HomePageState extends State<HomePage> {
       category: 'Forte',
       description: 'Espresso diluído em água quente',
     ),
-    
-    // NOVOS PRODUTOS ADICIONADOS
+
     Coffee(
       name: 'Café Gelado',
       price: 10.50,
@@ -128,7 +126,6 @@ class _HomePageState extends State<HomePage> {
     ),
   ];
 
-  // Contador de favoritos
   int get favoriteCount => coffees.where((coffee) => coffee.isFavorite).length;
 
   @override
@@ -143,7 +140,7 @@ class _HomePageState extends State<HomePage> {
       ),
       body: Column(
         children: [
-          // Cabeçalho informativo
+
           Padding(
             padding: const EdgeInsets.all(16.0),
             child: Row(
@@ -169,7 +166,7 @@ class _HomePageState extends State<HomePage> {
                     ),
                   ],
                 ),
-                // Contador de favoritos
+
                 Container(
                   padding: const EdgeInsets.symmetric(
                     horizontal: 12,
@@ -202,7 +199,6 @@ class _HomePageState extends State<HomePage> {
             ),
           ),
 
-          // Lista de produtos
           Expanded(
             child: ListView.builder(
               padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -221,7 +217,7 @@ class _HomePageState extends State<HomePage> {
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        // IMAGEM
+
                         Container(
                           width: 80,
                           height: 80,
@@ -254,13 +250,12 @@ class _HomePageState extends State<HomePage> {
                         ),
                         const SizedBox(width: 12),
 
-                        // INFO DO PRODUTO
                         Expanded(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Row(
-                                mainAxisAlignment: 
+                                mainAxisAlignment:
                                     MainAxisAlignment.spaceBetween,
                                 children: [
                                   Flexible(
@@ -276,8 +271,7 @@ class _HomePageState extends State<HomePage> {
                                   ),
                                 ],
                               ),
-                              
-                              // PREÇO
+
                               Text(
                                 'R\$ ${coffee.price.toStringAsFixed(2)}',
                                 style: GoogleFonts.poppins(
@@ -286,8 +280,7 @@ class _HomePageState extends State<HomePage> {
                                   color: Colors.brown.shade800,
                                 ),
                               ),
-                              
-                              // DESCRIÇÃO
+
                               if (coffee.description.isNotEmpty)
                                 Padding(
                                   padding: const EdgeInsets.only(top: 4),
@@ -301,10 +294,9 @@ class _HomePageState extends State<HomePage> {
                                     overflow: TextOverflow.ellipsis,
                                   ),
                                 ),
-                              
+
                               const SizedBox(height: 6),
-                              
-                              // CATEGORIA
+
                               Container(
                                 padding: const EdgeInsets.symmetric(
                                   horizontal: 10,
@@ -327,14 +319,13 @@ class _HomePageState extends State<HomePage> {
                           ),
                         ),
 
-                        // BOTÃO DE FAVORITO
                         IconButton(
                           icon: Icon(
                             coffee.isFavorite
                                 ? Icons.favorite
                                 : Icons.favorite_border,
-                            color: coffee.isFavorite 
-                                ? Colors.red 
+                            color: coffee.isFavorite
+                                ? Colors.red
                                 : Colors.grey,
                             size: 24,
                           ),
